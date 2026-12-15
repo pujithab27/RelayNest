@@ -53,6 +53,7 @@ async function send(pass) {
     await key(seed, pass, salt),
     plain,
   );
+  show("Encrypted. Uploading the protected file…");
   const response = await fetch("/api/share", {
     method: "POST",
     headers: {
@@ -127,12 +128,14 @@ if (incoming) {
 $("go").onclick = async () => {
   $("go").disabled = true;
   for (const id of ["file", "ttl", "pass"]) $(id).disabled = true;
-  show("Working…");
+  $("busy-track").hidden = false;
+  show(incoming ? "Fetching and decrypting your file…" : "Encrypting your file in this browser…");
   try {
     await (incoming ? receive : send)($("pass").value);
   } catch {
     show("Transfer unavailable. Try again.");
   } finally {
+    $("busy-track").hidden = true;
     $("go").disabled = false;
     for (const id of ["file", "ttl", "pass"]) $(id).disabled = false;
   }

@@ -72,6 +72,10 @@ A password is checked by decryption in the browser. A link holder can attempt gu
 
 The responsive dark interface uses green accents, visible keyboard focus and reduced-motion support. Upload a supported file, choose an expiry and optionally protect it with a password. The recipient decrypts the file in their browser. Keep the sender tab open to revoke access.
 
+## Transfer workspace
+
+The interface presents choose, protect and share stages, an animated transfer illustration, and distinct encryption/upload status messages. The activity bar is indeterminate; it does not claim upload percentage.
+
 ## Background
 
 [Prince Kumar’s file-sharing app](https://github.com/PrinceInScripts/pastebox-file-sharing-platform) inspired the use case. This standalone, AI-assisted edition implements a different browser encryption flow, a three-route API and interchangeable local and cloud storage. The original React and MongoDB application is outside this repository.

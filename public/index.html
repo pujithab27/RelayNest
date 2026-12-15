@@ -173,7 +173,7 @@
         font-size: 44px;
       }
     }
-  </style><style>body{background:#090c0b;color:#f3f5ef}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 10%,#b6f58222,transparent 55%);z-index:-1}header{border-color:#ffffff20}main{max-width:1200px}article{background:#141a17;border:1px solid #ffffff22;box-shadow:0 24px 90px #0006}p,small,footer{color:#acb9b0}a,em,strong{color:#b6f582}button,input,select{background:#202a24;color:#f0f5ed;border-color:#435447}button:hover{background:#344839}:focus-visible{outline:3px solid #b6f582;outline-offset:4px}button[aria-pressed="true"],#apply,#go{background:#b6f582;color:#102013}#drop{background:#1b271e;border-color:#b6f582}#summary{background:#283526;color:#e8f5dc}#state,#msg{color:#ffbd94}#revoke{background:#2d1f1c;color:#ffc4b9;border-color:#75463c}hr{border-color:#ffffff20}h1{font-weight:500;letter-spacing:-.06em}article{animation:arrive .65s ease-out}#map{background:#eef3eb;border-radius:16px}#stops{overflow-wrap:anywhere}button{transition:background .2s,transform .2s}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}</style>
+  </style><style>.eyebrow{font:12px monospace;letter-spacing:.18em;text-transform:uppercase;color:#b6f582}.hero-art{height:160px;position:relative;overflow:hidden;margin:28px 0;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 40px),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 40px);border:1px solid #ffffff16;border-radius:20px}.hero-art:before{content:"";position:absolute;width:180px;height:180px;left:35%;top:-20px;border:18px solid #b6f582;border-radius:50%;filter:drop-shadow(0 0 25px #b6f582);transform:rotate(-20deg);animation:orbit 9s ease-in-out infinite alternate}.hero-art span{position:absolute;bottom:15px;left:18px;background:#111d;padding:8px 12px;border-radius:8px;font:12px monospace}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.feature-strip div{padding:18px;border:1px solid #ffffff20;border-radius:14px;background:#111713}.feature-strip b{display:block;font-size:23px;margin-bottom:5px}.feature-strip small{font-size:12px}.workspace-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.badge{font:11px monospace;padding:6px 10px;border:1px solid #4c6347;border-radius:30px;color:#c0e9a6}.steps{display:flex;gap:8px;margin-bottom:24px}.steps span{flex:1;border-top:2px solid #66805a;padding-top:10px;font-size:12px;color:#b9c6b5}.checklist{display:grid;gap:8px;margin-top:18px}.checklist label{display:flex;gap:12px;align-items:center;padding:12px;background:#202820;border-radius:9px}.checklist input{width:auto;margin:0;accent-color:#ff963e}.checklist label:has(input:checked){opacity:.6;text-decoration:line-through}.toolbar{display:flex;gap:10px;margin-top:16px}.route-playing{stroke-dasharray:12 8;animation:walk .6s linear infinite}.how{max-width:1152px;margin:20px auto;padding:24px;border-top:1px solid #ffffff20}.how h2{font-size:30px}.how p{max-width:680px}.busy-track{height:4px;background:#253325;border-radius:8px;overflow:hidden;margin:16px 0}.busy-track:before{content:"";display:block;width:35%;height:100%;background:#b6f582;animation:progress 1s ease-in-out infinite alternate}@keyframes progress{to{transform:translateX(185%)}}@keyframes orbit{to{transform:translateX(35px) rotate(20deg)}}@keyframes walk{to{stroke-dashoffset:-20}}@media(max-width:650px){.feature-strip{grid-template-columns:1fr}.hero-art{height:120px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><style>body{background:#090c0b;color:#f3f5ef}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 10%,#b6f58222,transparent 55%);z-index:-1}header{border-color:#ffffff20}main{max-width:1200px}article{background:#141a17;border:1px solid #ffffff22;box-shadow:0 24px 90px #0006}p,small,footer{color:#acb9b0}a,em,strong{color:#b6f582}button,input,select{background:#202a24;color:#f0f5ed;border-color:#435447}button:hover{background:#344839}:focus-visible{outline:3px solid #b6f582;outline-offset:4px}button[aria-pressed="true"],#apply,#go{background:#b6f582;color:#102013}#drop{background:#1b271e;border-color:#b6f582}#summary{background:#283526;color:#e8f5dc}#state,#msg{color:#ffbd94}#revoke{background:#2d1f1c;color:#ffc4b9;border-color:#75463c}hr{border-color:#ffffff20}h1{font-weight:500;letter-spacing:-.06em}article{animation:arrive .65s ease-out}#map{background:#eef3eb;border-radius:16px}#stops{overflow-wrap:anywhere}button{transition:background .2s,transform .2s}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}</style>
   <header>
     <img src="/relaynest.svg" width="38" alt="" /><b>RelayNest</b
     ><small>Portfolio demo · 1 MB</small>
@@ -181,7 +181,7 @@
   <main>
     <section>
       <strong>ENCRYPTED FILE TRANSFER</strong>
-      <h1>Your files.<br /><em>A private way through.</em></h1>
+      <div class="hero-art" aria-hidden="true"><span>LOCAL ENCRYPTION → PRIVATE TRANSFER</span></div><h1>Your files.<br /><em>A private way through.</em></h1>
       <p>
         Your browser encrypts the file before upload. The link contains the key.
         Send the optional password separately.
@@ -191,7 +191,7 @@
         to revoke the link. Refreshing loses the revoke key.</small
       >
     </section>
-    <article>
+    <article><div class="workspace-title"><h2>Transfer workspace</h2><span class="badge">Browser encrypted</span></div><div class="steps"><span>01 Choose file</span><span>02 Protect</span><span>03 Share</span></div>
       <section id="send">
         <label id="drop"
           ><input
@@ -231,10 +231,10 @@
         <button id="revoke">Revoke link</button>
         <p><a href="/">Send another file</a></p>
       </section>
-      <p role="status" id="state"></p>
+      <div id="busy-track" class="busy-track" hidden aria-hidden="true"></div><p role="status" id="state"></p>
     </article>
   </main>
-  <footer>
+<section class="how"><div class="eyebrow">Small files. Thoughtful controls.</div><div class="feature-strip"><div><b>01 / Encrypt</b><small>Your browser encrypts the filename and content before upload.</small></div><div><b>02 / Share</b><small>Send a link. Send the optional password separately.</small></div><div><b>03 / Revoke</b><small>Remove access from this tab when the transfer is finished.</small></div></div></section><footer>
     RelayNest ·
     <a href="https://github.com/pujithab27/RelayNest" rel="noreferrer"
       >Source and design notes</a
