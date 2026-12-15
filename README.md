@@ -79,3 +79,7 @@ The interface presents choose, protect and share stages, an animated transfer il
 ## Background
 
 [Prince Kumar’s file-sharing app](https://github.com/PrinceInScripts/pastebox-file-sharing-platform) inspired the use case. This standalone, AI-assisted edition implements a different browser encryption flow, a three-route API and interchangeable local and cloud storage. The original React and MongoDB application is outside this repository.
+
+## Workflow improvements
+
+Unsupported uploads receive early feedback. Active links display a countdown, copying is disabled after expiry, and revocation stops the countdown.

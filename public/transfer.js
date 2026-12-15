@@ -4,11 +4,11 @@ const random = (n) => crypto.getRandomValues(new Uint8Array(n));
 const utf = new TextEncoder();
 const params = new URLSearchParams(location.hash.slice(1));
 const incoming = location.hash.length > 1;
-let file, share;
+let file, share, expiryTimer;
 function choose(f) {
   file = f;
   $("name").textContent = f ? `${f.name} · ${(f.size / 1024).toFixed(1)} KB` : "Choose a file";
-  show("");
+  show(f && (!allowed(f.name) || !f.size || f.size>1048576) ? "Unsupported file. Choose a nonempty PNG, JPG, PDF or TXT up to 1 MB." : "");
 }
 $("file").onchange = (e) => choose(e.target.files[0]);
 $("drop").ondragover = (e) => e.preventDefault();
@@ -78,8 +78,8 @@ async function send(pass) {
       k: seed,
       p: pass ? "1" : "0",
     });
-  $("expiry").textContent =
-    "Expires " + new Date(share.expires).toLocaleString();
+  const tick=()=>{const seconds=Math.max(0,Math.ceil((share.expires-Date.now())/1000));$("expiry").textContent=seconds?"Link active · "+Math.floor(seconds/60)+"m "+seconds%60+"s remaining":"This link has expired.";if(!seconds){$("copy").disabled=true;clearInterval(expiryTimer);}};
+  expiryTimer=setInterval(tick,1000);tick();
   $("ready").hidden = false;
   for (const el of ["go", "send", "passlabel"]) $(el).hidden = true;
   $("pass").value = "";
@@ -158,6 +158,7 @@ $("revoke").onclick = async () => {
     if (!r.ok) throw Error();
     for (const id of ["copy", "revoke", "url"]) $(id).disabled = true;
     $("url").value = "";
+    clearInterval(expiryTimer);
     $("expiry").textContent = "Link revoked.";
     show("");
   } catch {
