@@ -4,7 +4,7 @@
 
 **Send a small file without creating an account.** The browser encrypts the filename and bytes before upload. The sender can set an expiry, add a password and revoke the link while the sender tab remains open.
 
-[Try the live demo](https://preview-whos--relaynest.amplify.app) · [Browser encryption](public/transfer.js) · [API](server.mjs) · [Access tests](access.test.mjs)
+[Live production site](https://relaynest.amplify.app) · [Browser encryption](public/transfer.js) · [API](server.mjs) · [Access tests](access.test.mjs)
 
 ![RelayNest file transfer form with a file picker, expiry selector and optional password](preview.png)
 
