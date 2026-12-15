@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>RelayNest · Private transfers</title
+  ><link rel="icon" href="/relaynest.svg" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f6f5;
+      color: #14354a;
+      font: 16px system-ui;
+    }
+    header,
+    main,
+    footer {
+      max-width: 1030px;
+      margin: auto;
+      padding: 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-bottom: 1px solid #cededb;
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    header small {
+      margin-left: auto;
+      letter-spacing: 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+      gap: 7%;
+      padding-block: 7vh;
+    }
+    h1 {
+      font-size: clamp(46px, 5vw, 70px);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+      margin: 18px 0;
+    }
+    em {
+      font-style: normal;
+      color: #047667;
+    }
+    p,
+    small,
+    footer {
+      color: #48616d;
+      line-height: 1.6;
+    }
+    article {
+      min-width: 0;
+      background: white;
+      border: 1px solid #dce6e4;
+      border-radius: 24px;
+      box-shadow: 0 16px 45px #10384c0a;
+      padding: 28px;
+    }
+    button,
+    input,
+    select {
+      display: block;
+      width: 100%;
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid #cddbdc;
+      padding: 13px;
+      color: inherit;
+      background: white;
+      margin-top: 7px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    input,
+    select {
+      font-weight: 400;
+    }
+    button {
+      color: white;
+      background: #08766a;
+      border: none;
+      cursor: pointer;
+      font-weight: 650;
+    }
+    button:hover {
+      background: #14534e;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+    #drop {
+      border: 2px dashed #87c4bc;
+      text-align: center;
+      padding: 26px 10px;
+      background: #f3fbf9;
+      border-radius: 15px;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+    #drop:focus-within {
+      outline: 2px solid teal;
+    }
+    #file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      padding: 0;
+    }
+    #state {
+      color: #96320c;
+      margin: 10px 0 0;
+      font-size: 14px;
+    }
+    #revoke {
+      background: #fff;
+      color: #9d372e;
+      border: 1px solid #edd2ce;
+    }
+    footer {
+      font-size: 13px;
+    }
+    a {
+      color: #09695d;
+    }
+    h2 {
+      margin-top: 0;
+      letter-spacing: -0.03em;
+    }
+    section {
+      min-width: 0;
+    }
+    #name {
+      overflow-wrap: anywhere;
+    }
+    strong {
+      font: 700 12px monospace;
+      letter-spacing: 0.12em;
+      color: #08766a;
+    }
+    @media (max-width: 720px) {
+      main {
+        display: block;
+        padding-block: 25px;
+      }
+      article {
+        margin-top: 25px;
+        padding: 19px;
+      }
+      header small {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+  <header>
+    <img src="/relaynest.svg" width="38" alt="" /><b>RelayNest</b
+    ><small>Portfolio demo · 1 MB</small>
+  </header>
+  <main>
+    <section>
+      <strong>ENCRYPTED FILE TRANSFER</strong>
+      <h1>One file.<br /><em>One link.</em></h1>
+      <p>
+        Your browser encrypts the file before upload. The link contains the key.
+        Send the optional password separately.
+      </p>
+      <small
+        >Use sample files only. Links expire automatically. Keep this tab open
+        to revoke the link. Refreshing loses the revoke key.</small
+      >
+    </section>
+    <article>
+      <section id="send">
+        <label id="drop"
+          ><input
+            type="file"
+            id="file"
+            accept=".png,.jpg,.jpeg,.pdf,.txt"
+          /><span id="name">↑ &nbsp; Choose or drop a file</span><br /><small
+            >PNG, JPG, PDF or TXT · up to 1 MB</small
+          ></label
+        >
+        <label
+          >Link expires in<select id="ttl">
+            <option value="15">15 minutes</option>
+            <option value="60" selected>1 hour</option>
+            <option value="1440">24 hours</option>
+          </select></label
+        >
+      </section>
+      <section id="receive" hidden>
+        <h2>Receive a file</h2>
+        <p>Download only if you trust the sender.</p>
+      </section>
+      <label id="passlabel"
+        ><span id="caption">Password (optional)</span
+        ><input
+          type="password"
+          autocomplete="off"
+          id="pass"
+          placeholder="At least 8 characters"
+      /></label>
+      <button id="go">Encrypt &amp; create link</button>
+      <section id="ready" hidden>
+        <h2>Link ready</h2>
+        <label>Share this link<input readonly id="url" /></label
+        ><button id="copy">Copy link</button>
+        <p id="expiry"></p>
+        <button id="revoke">Revoke link</button>
+        <p><a href="/">Send another file</a></p>
+      </section>
+      <p role="status" id="state"></p>
+    </article>
+  </main>
+  <footer>
+    RelayNest ·
+    <a href="https://github.com/pujithab27/RelayNest" rel="noreferrer"
+      >Source and design notes</a
+    >
+  </footer>
+  <script type="module" src="/transfer.js"></script>
+</html>

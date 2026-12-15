@@ -1,0 +1,12 @@
+{
+  "name": "relaynest",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint cloud.mjs --route /api --static-dir public",
+    "output_directory": ".amplify"
+  }
+}
