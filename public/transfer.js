@@ -7,14 +7,14 @@ const incoming = location.hash.length > 1;
 let file, share;
 function choose(f) {
   file = f;
-  $("name").textContent = f?.name || "Choose a file";
+  $("name").textContent = f ? `${f.name} · ${(f.size / 1024).toFixed(1)} KB` : "Choose a file";
   show("");
 }
 $("file").onchange = (e) => choose(e.target.files[0]);
 $("drop").ondragover = (e) => e.preventDefault();
 $("drop").ondrop = (e) => {
   e.preventDefault();
-  choose(e.dataTransfer.files[0]);
+  if (!$("go").disabled) choose(e.dataTransfer.files[0]);
 };
 async function key(seed, pass, salt) {
   const material = await crypto.subtle.importKey(
@@ -38,6 +38,7 @@ function allowed(name) {
   );
 }
 async function send(pass) {
+  const selectedFile = file;
   if (!file || !allowed(file.name) || file.size > 1048576 || !file.size)
     return show("Choose a supported, nonempty file up to 1 MB.");
   if (pass && pass.length < 8) return show("Use at least 8 characters.");
@@ -46,7 +47,7 @@ async function send(pass) {
   ).join("");
   const salt = random(16),
     iv = random(12);
-  const plain = await new Blob([file.name, "\n", file]).arrayBuffer();
+  const plain = await new Blob([selectedFile.name, "\n", selectedFile]).arrayBuffer();
   const cipher = await crypto.subtle.encrypt(
     { name: "AES-GCM", iv },
     await key(seed, pass, salt),
@@ -85,7 +86,7 @@ async function send(pass) {
 }
 async function receive(pass) {
   const id = params.get("id");
-  if (!/^\d{5}-\d{1,2}$/.test(id)) return show("Invalid link.");
+  if (!/^\d{5}-\d{1,2}$/.test(id || "") || !/^[a-f0-9]{48}$/.test(params.get("t") || "") || !/^[a-f0-9]{64}$/.test(params.get("k") || "")) return show("Invalid or incomplete link. Ask the sender to copy the full link again.");
   const r = await fetch("/api/share/" + id, {
     headers: { "X-Access": params.get("t") },
   });
@@ -125,6 +126,7 @@ if (incoming) {
 }
 $("go").onclick = async () => {
   $("go").disabled = true;
+  for (const id of ["file", "ttl", "pass"]) $(id).disabled = true;
   show("Working…");
   try {
     await (incoming ? receive : send)($("pass").value);
@@ -132,6 +134,7 @@ $("go").onclick = async () => {
     show("Transfer unavailable. Try again.");
   } finally {
     $("go").disabled = false;
+    for (const id of ["file", "ttl", "pass"]) $(id).disabled = false;
   }
 };
 $("copy").onclick = async () => {
