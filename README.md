@@ -6,7 +6,7 @@
 
 [Live production site](https://relaynest.amplify.app) · [Browser encryption](public/transfer.js) · [API](server.mjs) · [Access tests](access.test.mjs)
 
-![RelayNest file transfer form with a file picker, expiry selector and optional password](preview.png)
+
 
 ## Try a transfer in two browser windows
 
@@ -67,6 +67,10 @@ A password is checked by decryption in the browser. A link holder can attempt gu
 ## Verification
 
 `npm test` exercises size rejection, token separation, expiry and revocation against a storage double. A separate two-window browser check verified password rejection, byte-for-byte recovery and refusal after revocation.
+
+## Interface
+
+The responsive dark interface uses green accents, visible keyboard focus and reduced-motion support. Upload a supported file, choose an expiry and optionally protect it with a password. The recipient decrypts the file in their browser. Keep the sender tab open to revoke access.
 
 ## Background
 
